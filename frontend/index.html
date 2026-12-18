@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Management System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand"><span class="brand-icon">🎓</span><div>Student<br>Management</div></div>
+    <nav>
+      <button class="nav-link active" data-page="dashboard">▦ <span>Dashboard</span></button>
+      <button class="nav-link" data-page="add">＋ <span>Add Student</span></button>
+      <button class="nav-link" data-page="students">♟ <span>Student List</span></button>
+      <button class="nav-link" data-page="about">ⓘ <span>About</span></button>
+    </nav>
+    <div class="side-bottom">📚 <span>Learn · Grow · Excel</span></div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div><span class="muted">Welcome back,</span> <strong>K. Annapoorani</strong> 👋</div>
+      <div class="top-right"><span id="apiStatus" class="status offline">● API not connected</span><span class="avatar">KA</span></div>
+    </header>
+
+    <section id="dashboardPage" class="page active-page">
+      <div class="hero">
+        <div>
+          <p class="eyebrow">STUDENT PORTAL</p>
+          <h1>Student Management System</h1>
+          <p class="hero-copy">Manage student information with a simple, modern and user-friendly platform.</p>
+          <button class="primary-btn" id="heroAdd">＋ Add New Student</button>
+        </div>
+        <div class="hero-art">🎓<span>📚</span></div>
+      </div>
+      <div class="stats">
+        <article class="stat-card blue"><div class="stat-icon">♟</div><div><p>Total Students</p><h2 id="totalStudents">0</h2></div></article>
+        <article class="stat-card purple"><div class="stat-icon">🏛</div><div><p>Departments</p><h2 id="totalDepartments">0</h2></div></article>
+        <article class="stat-card green"><div class="stat-icon">📖</div><div><p>Courses</p><h2 id="totalCourses">0</h2></div></article>
+      </div>
+      <div class="section-heading"><h2>Quick Actions</h2><span>Choose what you want to do</span></div>
+      <div class="quick-actions">
+        <button class="quick-card q-blue" data-go="add">＋ <b>Add Student</b></button>
+        <button class="quick-card q-purple" data-go="students">♟ <b>View Students</b></button>
+        <button class="quick-card q-green" data-go="about">ⓘ <b>About Project</b></button>
+      </div>
+      <div class="panel recent-panel"><div class="panel-head"><h2>Recently Added Students</h2><button class="text-btn" data-go="students">View all →</button></div><div id="recentStudents" class="empty-state">No student records yet. Add your first student.</div></div>
+    </section>
+
+    <section id="addPage" class="page">
+      <div class="page-heading"><div><p class="eyebrow">STUDENT DETAILS</p><h1 id="formTitle">Add New Student</h1><p>Enter the student information below.</p></div></div>
+      <div class="panel form-panel">
+        <form id="studentForm">
+          <input type="hidden" id="studentDbId">
+          <div class="form-grid">
+            <label>Student ID <span>*</span><input id="studentCode" placeholder="e.g. STU001" required></label>
+            <label>Student Name <span>*</span><input id="studentName" placeholder="Enter full name" required></label>
+            <label>Email Address <span>*</span><input id="email" type="email" placeholder="name@example.com" required></label>
+            <label>Department <span>*</span><select id="department" required><option value="">Select department</option><option>CSE</option><option>ECE</option><option>EEE</option><option>MECH</option><option>CIVIL</option></select></label>
+            <label>Year <span>*</span><select id="year" required><option value="">Select year</option><option>I</option><option>II</option><option>III</option><option>IV</option></select></label>
+            <label>Course <span>*</span><input id="course" placeholder="e.g. B.E. ECE" required></label>
+          </div>
+          <div class="form-actions"><button type="reset" class="secondary-btn" id="clearForm">Clear</button><button type="submit" class="primary-btn" id="saveBtn">✓ Register Student</button></div>
+          <p id="formMessage" class="form-message"></p>
+        </form>
+      </div>
+    </section>
+
+    <section id="studentsPage" class="page">
+      <div class="page-heading"><div><p class="eyebrow">RECORDS</p><h1>Student Directory</h1><p>Search and manage registered student details.</p></div><button class="primary-btn" id="listAdd">＋ Add Student</button></div>
+      <div class="panel table-panel">
+        <div class="search-row"><input id="searchInput" placeholder="Search by student name, ID or department..."><button class="primary-btn" id="searchBtn">⌕ Search</button></div>
+        <div class="table-wrap"><table><thead><tr><th>Student ID</th><th>Name</th><th>Email</th><th>Department</th><th>Year</th><th>Course</th><th>Actions</th></tr></thead><tbody id="studentTable"><tr><td colspan="7" class="empty-state">Connect the API to load student records.</td></tr></tbody></table></div>
+      </div>
+    </section>
+
+    <section id="aboutPage" class="page">
+      <div class="page-heading"><div><p class="eyebrow">PROJECT OVERVIEW</p><h1>About This Project</h1><p>A full-stack Student Management REST API project.</p></div></div>
+      <div class="about-grid">
+        <div class="panel about-card"><h2>🎯 Project Objective</h2><p>To create a web application that stores and manages student information using a REST API and a MySQL database.</p></div>
+        <div class="panel about-card"><h2>🧰 Technology Stack</h2><div class="tech-list"><span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>Node.js</span><span>Express.js</span><span>MySQL</span><span>Postman</span></div></div>
+        <div class="panel about-card"><h2>✨ Key Features</h2><ul><li>Create student records</li><li>View and search students</li><li>Update student information</li><li>Delete student records</li><li>MySQL database connectivity</li></ul></div>
+      </div>
+    </section>
+    <footer>Student Management System <span>Module 03 · Full Stack Web Development</span></footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
